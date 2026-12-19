@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b1120">
-<meta name="description" content="PC(II) medical exam subject folders — Nervous System, GIT and Renal System.">
+<meta name="description" content="PC(II) clinical examination practice across four systems and six medical disciplines.">
 <title>PC(II) Exams · Clinix</title>
 <style>
 
@@ -1824,17 +1824,61 @@ body.light .admin-status.local { color: #b45309; }
   }
 }
 
-.folder-card .question-count { background: rgba(129,140,248,.16); color: #c7d2fe; }
-body.light .folder-card .question-count { background: #e0e7ff; color: #3730a3; }
-.folder-card .folder-icon { font-size: 30px; margin-bottom: 12px; }
-.folder-card .contents { min-height: 48px; }
+/* ---------- PC(II) MODULES AND DISCIPLINES ---------- */
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 20px;
+}
+.module-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+  transition: transform .25s var(--ease-out), border-color .25s, background .25s;
+}
+.module-card:hover { transform: translateY(-3px); border-color: var(--accent); background: var(--hover); }
+.module-card { display:block; }
+.module-card[open] { border-color:var(--accent); }
+.module-toggle { list-style:none; cursor:pointer; position:relative; padding-right:30px; }
+.module-toggle::-webkit-details-marker { display:none; }
+.module-toggle::after { content:"＋"; position:absolute; right:2px; top:2px; width:27px; height:27px; display:grid; place-items:center; border:1px solid var(--border); border-radius:50%; color:var(--accent); font-size:17px; font-weight:700; }
+.module-card[open] .module-toggle::after { content:"−"; }
+.module-toggle:focus-visible { outline:2px solid var(--accent); outline-offset:5px; border-radius:8px; }
+.module-open-hint { display:block; margin-top:10px; color:var(--accent); font-size:11px; font-weight:700; letter-spacing:.3px; }
+.module-content { padding-top:16px; margin-top:15px; border-top:1px solid var(--border); }
+.module-head { display:flex; align-items:center; gap:13px; margin-bottom:10px; }
+.module-icon {
+  width:48px; height:48px; flex:0 0 48px; display:grid; place-items:center;
+  border:1px solid var(--glass-border); border-radius:14px;
+  background:rgba(56,189,248,.09); font-size:25px;
+}
+.module-index { color:var(--accent); font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; }
+.module-card h3 { font-size:19px; line-height:1.25; }
+.module-description { min-height:42px; margin:8px 0 17px; color:var(--muted); font-size:13px; }
+.discipline-title { margin:0 0 10px; color:var(--text); font-size:12px; font-weight:800; letter-spacing:.6px; text-transform:uppercase; }
+.discipline-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+.discipline-item {
+  display:flex; align-items:center; gap:9px; min-width:0; padding:11px 10px;
+  border:1px solid var(--border); border-radius:11px; background:rgba(255,255,255,.025);
+}
+body.light .discipline-item { background:#f8fafc; }
+.discipline-icon { width:24px; flex:0 0 24px; text-align:center; font-size:17px; }
+.discipline-name { color:var(--text); font-size:12px; font-weight:700; line-height:1.25; }
+.discipline-status { display:block; margin-top:3px; color:var(--muted); font-size:10px; font-weight:400; }
 .page-intro { text-align:center; margin: 34px auto 30px; }
 .page-intro h1 { font-size: clamp(28px,5vw,42px); margin-bottom: 8px; }
 .page-intro h1 span { color: var(--accent); }
 .page-intro p { color: var(--muted); }
 .back-link { display:inline-flex; align-items:center; gap:8px; text-decoration:none; }
-.empty-folder { display:inline-block; margin-top:2px; color:var(--muted); font-size:12px; }
-@media (max-width:600px) { .topbar-inner { align-items:flex-start; } .brand-link { white-space:normal; } }
+@media (max-width:600px) {
+  .topbar-inner { align-items:flex-start; }
+  .brand-link { white-space:normal; }
+  .module-card { padding:17px; }
+  .discipline-grid { gap:7px; }
+  .discipline-item { padding:10px 8px; }
+}
 </style>
 </head>
 <body>
@@ -1847,42 +1891,91 @@ body.light .folder-card .question-count { background: #e0e7ff; color: #3730a3; }
 <main class="container" id="top">
   <section class="welcome card-shine">
     <div class="welcome-tag">Medical Year II</div>
-    <h1><span class="welcome-sticker-new">📚</span> PC(II) <span>Exams</span></h1>
-    <p>Choose a subject folder to access its exam materials. You can add more subject folders as your collection grows.</p>
+    <h1><span class="welcome-sticker-new">⚕️</span> PC(II) <span>Clinical Practice</span></h1>
+    <p>Access the PC(II) examination practice collection, organized by clinical system and core medical discipline.</p>
   </section>
-  <section class="exam-section" aria-labelledby="folders-heading">
+  <section class="exam-section" aria-labelledby="modules-heading">
     <div class="section-heading">
-      <h2 id="folders-heading">Subject Folders</h2>
-      <p>Three folders are ready for your exam materials.</p>
+      <h2 id="modules-heading">PC(II) Modules</h2>
+      <p>Select a clinical module to reveal its six core disciplines and access your question-bank sections.</p>
     </div>
-    <div class="exam-list">
-      <article class="exam-card folder-card">
-        <div class="folder-icon" aria-hidden="true">🧠</div>
-        <div class="exam-year">PC(II) · Subject 01</div>
-        <h3>Nervous System</h3>
-        <div class="question-count">Folder</div>
-        <div class="contents-label">Exam materials</div>
-        <p class="contents">A dedicated place for your Nervous System exam questions and revision sets.</p>
-        <span class="empty-folder">Ready for content</span>
-      </article>
-      <article class="exam-card folder-card">
-        <div class="folder-icon" aria-hidden="true">🫃</div>
-        <div class="exam-year">PC(II) · Subject 02</div>
-        <h3>GIT</h3>
-        <div class="question-count">Folder</div>
-        <div class="contents-label">Exam materials</div>
-        <p class="contents">A dedicated place for your gastrointestinal system exam questions and revision sets.</p>
-        <span class="empty-folder">Ready for content</span>
-      </article>
-      <article class="exam-card folder-card">
-        <div class="folder-icon" aria-hidden="true">🫘</div>
-        <div class="exam-year">PC(II) · Subject 03</div>
-        <h3>Renal System</h3>
-        <div class="question-count">Folder</div>
-        <div class="contents-label">Exam materials</div>
-        <p class="contents">A dedicated place for your Renal System exam questions and revision sets.</p>
-        <span class="empty-folder">Ready for content</span>
-      </article>
+    <div class="module-grid">
+      <details class="module-card">
+      <summary class="module-toggle">
+        <div class="module-head"><div class="module-icon" aria-hidden="true">🧠</div><div><div class="module-index">Module 01</div><h3>Nervous System</h3></div></div>
+        <p class="module-description">Integrated study of the central and peripheral nervous systems, from structure to clinical disorders.</p>
+        <span class="module-open-hint">OPEN MODULE · VIEW SIX DISCIPLINES</span>
+      </summary>
+      <div class="module-content">
+        <div class="discipline-title">Core medical disciplines</div>
+
+        <div class="discipline-grid">
+          <div class="discipline-item"><span class="discipline-icon">🦴</span><span class="discipline-name">Anatomy<span class="discipline-status">Practice resources</span></span></div>
+          <div class="discipline-item"><span class="discipline-icon">🧬</span><span class="discipline-name">Biochemistry<span class="discipline-status">Practice resources</span></span></div>
+          <div class="discipline-item"><span class="discipline-icon">⚙️</span><span class="discipline-name">Physiology<span class="discipline-status">Practice resources</span></span></div>
+          <div class="discipline-item"><span class="discipline-icon">🦠</span><span class="discipline-name">Microbiology<span class="discipline-status">Practice resources</span></span></div>
+          <div class="discipline-item"><span class="discipline-icon">🔬</span><span class="discipline-name">Pathology<span class="discipline-status">Practice resources</span></span></div>
+          <div class="discipline-item"><span class="discipline-icon">💊</span><span class="discipline-name">Pharmacology<span class="discipline-status">Practice resources</span></span></div>
+        </div>
+            </div>
+    </details>
+      <details class="module-card">
+      <summary class="module-toggle">
+        <div class="module-head"><div class="module-icon" aria-hidden="true">🫀</div><div><div class="module-index">Module 02</div><h3>Gastrointestinal System</h3></div></div>
+        <p class="module-description">Clinical study of the gastrointestinal tract, digestion, absorption, and related disorders.</p>
+        <span class="module-open-hint">OPEN MODULE · VIEW SIX DISCIPLINES</span>
+      </summary>
+      <div class="module-content">
+        <div class="discipline-title">Core medical disciplines</div>
+
+        <div class="discipline-grid">
+          <div class="discipline-item"><span class="discipline-icon">🦴</span><span class="discipline-name">Anatomy<span class="discipline-status">Practice resources</span></span></div>
+          <div class="discipline-item"><span class="discipline-icon">🧬</span><span class="discipline-name">Biochemistry<span class="discipline-status">Practice resources</span></span></div>
+          <div class="discipline-item"><span class="discipline-icon">⚙️</span><span class="discipline-name">Physiology<span class="discipline-status">Practice resources</span></span></div>
+          <div class="discipline-item"><span class="discipline-icon">🦠</span><span class="discipline-name">Microbiology<span class="discipline-status">Practice resources</span></span></div>
+          <div class="discipline-item"><span class="discipline-icon">🔬</span><span class="discipline-name">Pathology<span class="discipline-status">Practice resources</span></span></div>
+          <div class="discipline-item"><span class="discipline-icon">💊</span><span class="discipline-name">Pharmacology<span class="discipline-status">Practice resources</span></span></div>
+        </div>
+            </div>
+    </details>
+      <details class="module-card">
+      <summary class="module-toggle">
+        <div class="module-head"><div class="module-icon" aria-hidden="true">🫘</div><div><div class="module-index">Module 03</div><h3>Renal System</h3></div></div>
+        <p class="module-description">Focused revision of renal structure, function, fluid balance, and kidney disease.</p>
+        <span class="module-open-hint">OPEN MODULE · VIEW SIX DISCIPLINES</span>
+      </summary>
+      <div class="module-content">
+        <div class="discipline-title">Core medical disciplines</div>
+
+        <div class="discipline-grid">
+          <div class="discipline-item"><span class="discipline-icon">🦴</span><span class="discipline-name">Anatomy<span class="discipline-status">Practice resources</span></span></div>
+          <div class="discipline-item"><span class="discipline-icon">🧬</span><span class="discipline-name">Biochemistry<span class="discipline-status">Practice resources</span></span></div>
+          <div class="discipline-item"><span class="discipline-icon">⚙️</span><span class="discipline-name">Physiology<span class="discipline-status">Practice resources</span></span></div>
+          <div class="discipline-item"><span class="discipline-icon">🦠</span><span class="discipline-name">Microbiology<span class="discipline-status">Practice resources</span></span></div>
+          <div class="discipline-item"><span class="discipline-icon">🔬</span><span class="discipline-name">Pathology<span class="discipline-status">Practice resources</span></span></div>
+          <div class="discipline-item"><span class="discipline-icon">💊</span><span class="discipline-name">Pharmacology<span class="discipline-status">Practice resources</span></span></div>
+        </div>
+            </div>
+    </details>
+      <details class="module-card">
+      <summary class="module-toggle">
+        <div class="module-head"><div class="module-icon" aria-hidden="true">⚕️</div><div><div class="module-index">Module 04</div><h3>Reproductive System</h3></div></div>
+        <p class="module-description">Integrated revision of reproductive anatomy, physiology, infections, and clinical conditions.</p>
+        <span class="module-open-hint">OPEN MODULE · VIEW SIX DISCIPLINES</span>
+      </summary>
+      <div class="module-content">
+        <div class="discipline-title">Core medical disciplines</div>
+
+        <div class="discipline-grid">
+          <div class="discipline-item"><span class="discipline-icon">🦴</span><span class="discipline-name">Anatomy<span class="discipline-status">Practice resources</span></span></div>
+          <div class="discipline-item"><span class="discipline-icon">🧬</span><span class="discipline-name">Biochemistry<span class="discipline-status">Practice resources</span></span></div>
+          <div class="discipline-item"><span class="discipline-icon">⚙️</span><span class="discipline-name">Physiology<span class="discipline-status">Practice resources</span></span></div>
+          <div class="discipline-item"><span class="discipline-icon">🦠</span><span class="discipline-name">Microbiology<span class="discipline-status">Practice resources</span></span></div>
+          <div class="discipline-item"><span class="discipline-icon">🔬</span><span class="discipline-name">Pathology<span class="discipline-status">Practice resources</span></span></div>
+          <div class="discipline-item"><span class="discipline-icon">💊</span><span class="discipline-name">Pharmacology<span class="discipline-status">Practice resources</span></span></div>
+        </div>
+            </div>
+    </details>
     </div>
   </section>
   <footer class="site-footer" role="contentinfo">
